@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Homework Worksheet</title>
+<style>
+  :root {
+    --primary: #1e4e5f;
+    --primary-light: #eef4f6;
+    --primary-border: #bfd2d9;
+    --accent-b: #5b3b75;
+    --accent-b-light: #f4eff8;
+    --accent-b-border: #d5c5e2;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #cbd5e1;
+    --line-soft: #e2e8f0;
+    --bg-screen: #e2e8f0;
+    --ipa-font: "Segoe UI", "Charis SIL", "Doulos SIL", "Noto Sans", "DejaVu Sans", "Lucida Sans Unicode", Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html, body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg-screen);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- Screen-only Toolbar ---- */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding: 9px 18px;
+    background: #0f2933;
+    color: #f8fafc;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    font-size: 13px;
+  }
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+  }
+
+  .toolbar-count {
+    font-size: 11.5px;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.16);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-group {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 7px;
+    padding: 2px;
+  }
+
+  .btn-group button {
+    border: none;
+    background: transparent;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  .btn-group button.active {
+    background: #ffffff;
+    color: #0f2933;
+  }
+
+  .toggle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .toggle-pill input {
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+
+  .btn-action {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .btn-action:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .btn-primary {
+    border: none;
+    background: #38bdf8;
+    color: #082f49;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: #7dd3fc;
+  }
+
+  /* ---- Error State ---- */
+  .fatal-error {
+    max-width: 680px;
+    margin: 40px auto;
+    padding: 20px 24px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    color: #7f1d1d;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ---- Sheet Container ---- */
+  .sheets {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 12px 36px;
+  }
+
+  /* ---- Exact A4 Portrait Page ---- */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: 10mm 11mm 8.5mm 11mm;
+    background: #ffffff;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.16);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .page-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---- Compact Page 1 Header ---- */
+  .top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5mm;
+    padding: 3mm 4.5mm;
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 2.2mm;
+    margin-bottom: 2.4mm;
+  }
+
+  /* ---- Upper Student Goal / Note Box ---- */
+  .intro-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3mm;
+    padding: 1.9mm 3.2mm;
+    margin-bottom: 2.8mm;
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
+    border-left: 3.2px solid var(--primary);
+    border-radius: 1.8mm;
+  }
+
+  .intro-note-left {
+    display: flex;
+    align-items: baseline;
+    gap: 2.2mm;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .intro-note-label {
+    font-size: 7pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+
+  .intro-note-text {
+    font-size: 8pt;
+    color: #334155;
+    line-height: 1.3;
+  }
+
+  .intro-note-badge {
+    font-size: 6.8pt;
+    font-weight: 700;
+    color: var(--primary);
+    background: #ffffff;
+    border: 1px solid var(--primary-border);
+    border-radius: 999px;
+    padding: 0.6mm 2.3mm;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .top-title {
+    font-size: 14pt;
+    font-weight: 800;
+    letter-spacing: -0.15px;
+    line-height: 1.15;
+  }
+
+  .top-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 4.5mm;
+    font-size: 8.5pt;
+    color: #d7ebf1;
+    white-space: nowrap;
+  }
+
+  .meta-line {
+    display: inline-block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+    height: 3.5mm;
+  }
+
+  .score-chip {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 1.6mm;
+    padding: 1mm 2.6mm;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1.2mm;
+  }
+
+  /* ---- Compact Running Header (Page 2+) ---- */
+  .running-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.8mm;
+    margin-bottom: 3mm;
+    border-bottom: 1.4px solid var(--primary);
+    font-size: 9pt;
+  }
+
+  .rh-left {
+    display: flex;
+    align-items: center;
+    gap: 2.2mm;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .rh-badge {
+    font-size: 6.6pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    background: var(--primary);
+    color: #ffffff;
+    padding: 0.6mm 2mm;
+    border-radius: 1mm;
+  }
+
+  .rh-badge.ak {
+    background: #b45309;
+  }
+
+  .rh-right {
+    font-size: 8.2pt;
+    color: var(--muted);
+    display: flex;
+    align-items: baseline;
+    gap: 1.5mm;
+  }
+
+  .rh-line {
+    display: inline-block;
+    width: 40mm;
+    border-bottom: 1px solid var(--line);
+    height: 3.2mm;
+  }
+
+  /* ---- Compact Section Header ---- */
+  .section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5mm 2.8mm;
+    border-radius: 1.6mm;
+    margin-bottom: 2.1mm;
+    font-size: 8.6pt;
+  }
+
+  .section-bar.type-to_ipa {
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
+    border-left: 3px solid var(--primary);
+  }
+
+  .section-bar.type-to_word {
+    background: var(--accent-b-light);
+    border: 1px solid var(--accent-b-border);
+    border-left: 3px solid var(--accent-b);
+  }
+
+  .sec-left {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .sec-tag {
+    font-size: 6.5pt;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #ffffff;
+    padding: 0.5mm 1.8mm;
+    border-radius: 1mm;
+  }
+
+  .type-to_ipa .sec-tag { background: var(--primary); }
+  .type-to_word .sec-tag { background: var(--accent-b); }
+
+  .sec-hint {
+    font-size: 7.3pt;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .sec-cont {
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 7.6pt;
+  }
+
+  .section-spacer {
+    height: 3.8mm;
+  }
+
+  /* ---- Compact 2-Column Question Grid ---- */
+  .q-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2mm 3.4mm;
+  }
+
+  .q-item {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--line);
+    border-radius: 1.8mm;
+    overflow: hidden;
+    background: #ffffff;
+    height: 14.4mm;
+  }
+
+  .q-num {
+    width: 6.8mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7.8pt;
+    font-weight: 800;
+    color: #ffffff;
+    background: var(--primary);
+    flex-shrink: 0;
+  }
+
+  .q-item.type-to_word .q-num {
+    background: var(--accent-b);
+  }
+
+  .q-prompt {
+    width: 31mm;
+    display: flex;
+    align-items: center;
+    padding: 0 2.4mm;
+    background: #f8fafc;
+    border-right: 1px solid var(--line-soft);
+    font-size: 10.6pt;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    flex-shrink: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .q-item.type-to_word .q-prompt {
+    font-family: var(--ipa-font);
+    font-weight: 600;
+    font-size: 10.8pt;
+    color: #3b2350;
+    font-variant-ligatures: none;
+  }
+
+  .q-write-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 1.4mm 2.2mm;
+    min-width: 0;
+  }
+
+  .slash {
+    font-family: var(--ipa-font);
+    font-size: 14pt;
+    font-weight: 300;
+    color: #8ca2af;
+    line-height: 1;
+    padding: 0 0.8mm;
+    user-select: none;
+  }
+
+  .write-line {
+    flex: 1;
+    height: 100%;
+    position: relative;
+  }
+
+  /* Writing guide modes */
+  body[data-pattern="lines"] .write-line {
+    border-bottom: 1px solid #9db0be;
+    margin-bottom: 2.2mm;
+    height: calc(100% - 2.2mm);
+  }
+
+  body[data-pattern="dots"] .write-line {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='0.8' fill='%23c0cdd6'/%3E%3C/svg%3E");
+    background-size: 4.2mm 4.2mm;
+    background-position: 2mm 2mm;
+  }
+
+  body[data-pattern="blank"] .write-line {
+    background: none;
+  }
+
+  /* ---- Bottom Section (Feedback Card + Note Strip) ---- */
+  .bottom-section {
+    margin-top: auto;
+    padding-top: 3.5mm;
+    display: flex;
+    flex-direction: column;
+    gap: 2.6mm;
+  }
+
+  .feedback-card {
+    border: 1.15px solid var(--primary-border);
+    border-radius: 2.2mm;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .feedback-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3mm;
+    padding: 1.9mm 3.4mm;
+    background: var(--primary-light);
+    border-bottom: 1px solid var(--primary-border);
+  }
+
+  .feedback-title {
+    font-size: 8pt;
+    font-weight: 800;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.65px;
+  }
+
+  .status-checks {
+    display: flex;
+    align-items: center;
+    gap: 3.8mm;
+    font-size: 7.4pt;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.3mm;
+    white-space: nowrap;
+  }
+
+  .checkbox {
+    width: 3mm;
+    height: 3mm;
+    border: 1.15px solid var(--primary);
+    border-radius: 0.7mm;
+    background: #ffffff;
+    display: inline-block;
+  }
+
+  .feedback-body {
+    padding: 1.8mm 3.6mm 2.3mm;
+  }
+
+  .f-line {
+    border-bottom: 1px solid var(--line-soft);
+    height: 7.8mm;
+  }
+
+  .feedback-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 5mm;
+    padding-top: 2.2mm;
+    font-size: 7.6pt;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .fb-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 1.6mm;
+  }
+
+  .fb-underline {
+    display: inline-block;
+    border-bottom: 1px solid var(--line);
+    height: 3.4mm;
+  }
+
+  .sync-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3mm;
+    padding: 1.6mm 3.2mm;
+    background: #f8fafc;
+    border: 1px solid var(--line-soft);
+    border-radius: 1.6mm;
+    font-size: 7.1pt;
+    color: #475569;
+  }
+
+  .sync-strip strong {
+    color: var(--primary);
+  }
+
+  .mini-checks {
+    display: flex;
+    align-items: center;
+    gap: 3.2mm;
+    white-space: nowrap;
+  }
+
+  .mini-box {
+    width: 2.6mm;
+    height: 2.6mm;
+    border: 1px solid #94a3b8;
+    border-radius: 0.5mm;
+    display: inline-block;
+    background: #ffffff;
+  }
+
+  /* ---- Footer ---- */
+  .page-footer {
+    margin-top: 1.9mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 6.8pt;
+    color: #94a3b8;
+  }
+
+  .page-num {
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* ---- Answer Key Grid (2 columns, compact) ---- */
+  .ak-note {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-left: 3px solid #d97706;
+    border-radius: 1.5mm;
+    padding: 1.6mm 3mm;
+    font-size: 7.8pt;
+    color: #78350f;
+    margin-bottom: 3mm;
+  }
+
+  .ak-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6mm 4mm;
+    margin-bottom: 3.5mm;
+  }
+
+  .ak-row {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    padding: 1.3mm 2.2mm;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 8.8pt;
+  }
+
+  .ak-num {
+    width: 6mm;
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 7.8pt;
+  }
+
+  .ak-prompt {
+    flex: 1;
+    color: var(--ink);
+  }
+
+  .ak-arrow {
+    color: #94a3b8;
+    font-size: 7.5pt;
+  }
+
+  .ak-ans {
+    flex: 1;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: right;
+  }
+
+  .ak-ipa {
+    font-family: var(--ipa-font);
+    font-variant-ligatures: none;
+  }
+
+  /* ---- Modal Editor ---- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    width: min(720px, 100%);
+    max-height: 90vh;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .modal-header {
+    padding: 13px 18px;
+    background: #0f2933;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-header h2 { font-size: 14.5px; font-weight: 700; }
+
+  .modal-close {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .modal-body {
+    padding: 15px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: #334155;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .field-group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .field-group input,
+  .field-group textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: #0f172a;
+    outline: none;
+  }
+
+  .field-group textarea {
+    font-family: "Cascadia Code", "Consolas", "DejaVu Sans Mono", monospace;
+    font-size: 12px;
+    line-height: 1.48;
+    min-height: 280px;
+    resize: vertical;
+  }
+
+  .field-group input:focus,
+  .field-group textarea:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
+  }
+
+  .modal-help {
+    font-size: 11.6px;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 8px 10px;
+    border-radius: 6px;
+    line-height: 1.45;
+  }
+
+  .modal-error {
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    display: none;
+  }
+
+  .modal-footer {
+    padding: 11px 18px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .modal-footer .btn-light {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .modal-footer .btn-gen {
+    border: none;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  /* ---- Print ---- */
+  @media print {
+    html, body { background: #ffffff !important; }
+    .no-print { display: none !important; }
+    .sheets { padding: 0; gap: 0; }
+    .page { box-shadow: none; margin: 0; }
+  }
+</style>
+</head>
+<body data-pattern="lines">
+
+  <!-- Screen-only Toolbar (labels populated from homework-data.js) -->
+  <div class="toolbar no-print" id="toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-title" id="uiToolbarTitle"></span>
+      <span class="toolbar-count" id="countBadge"></span>
+    </div>
+    <div class="toolbar-controls">
+      <button type="button" class="btn-action" id="openEditorBtn"></button>
+      <button type="button" class="btn-action" id="reloadBtn"></button>
+      <div class="btn-group" role="group">
+        <button type="button" data-mode="lines" id="uiPatternLines"></button>
+        <button type="button" data-mode="dots" id="uiPatternDots"></button>
+        <button type="button" data-mode="blank" id="uiPatternBlank"></button>
+      </div>
+      <label class="toggle-pill">
+        <input type="checkbox" id="toggleAnswerKey" />
+        <span id="uiAnswerKeyToggle"></span>
+      </label>
+      <button type="button" class="btn-action btn-primary" id="savePdfBtn" onclick="window.print()"></button>
+    </div>
+  </div>
+
+  <!-- Rendered A4 pages -->
+  <div class="sheets" id="sheets"></div>
+
+  <!-- Input Array Editor Modal (labels populated from homework-data.js) -->
+  <div class="modal-backdrop no-print" id="editorModal">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="uiModalTitle"></h2>
+        <button type="button" class="modal-close" id="closeEditorBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="cfgTitle" id="uiModalTitleLabel"></label>
+          <input type="text" id="cfgTitle" />
+        </div>
+        <div class="field-group">
+          <label for="cfgNote" id="uiModalNoteLabel"></label>
+          <input type="text" id="cfgNote" />
+        </div>
+        <div class="field-group">
+          <label for="cfgInput" id="uiModalInputLabel"></label>
+          <textarea id="cfgInput" spellcheck="false"></textarea>
+        </div>
+        <div class="modal-help" id="uiModalHelp"></div>
+        <div class="modal-error" id="editorError"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-light" id="copyBtn"></button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-light" id="cancelEditorBtn"></button>
+          <button type="button" class="btn-gen" id="applyEditorBtn"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Separated external JS files: settings/text vs. questions array -->
+  <script src="./homework-config.js"></script>
+  <script src="./homework-questions.js"></script>
+
+<script>
+(function () {
+  const CONFIG = window.HOMEWORK_CONFIG;
+  const QUESTIONS = window.HOMEWORK_QUESTIONS;
+
+  if (!CONFIG || typeof CONFIG !== "object") {
+    document.getElementById("toolbar").style.display = "none";
+    document.getElementById("sheets").innerHTML =
+      `<div class="fatal-error">Could not load <strong>homework-config.js</strong>. Make sure <code>homework-config.js</code> is in the same folder as <code>homework-template.html</code>.</div>`;
+    return;
+  }
+
+  if (!Array.isArray(QUESTIONS)) {
+    document.getElementById("toolbar").style.display = "none";
+    document.getElementById("sheets").innerHTML =
+      `<div class="fatal-error">${CONFIG.ui?.missingQuestionsError || "Could not load <strong>homework-questions.js</strong>."}</div>`;
+    return;
+  }
+
+  // Clone runtime state separately
+  let cfgState = structuredClone(CONFIG);
+  let sectionsState = structuredClone(QUESTIONS);
+
+  // Page layout constants (mm) — A4 height 297mm, padding 18.5mm -> 278.5mm
+  const PAGE1_BASE_CAPACITY_MM = 256; // after compact top header + footer
+  const INTRO_NOTE_EST_MM = 12.5;     // estimated height of upper note box when enabled
+  const NEXT_PAGE_CAPACITY_MM = 262;  // after running header + footer
+  const SECTION_BAR_MM = 9.0;
+  const SECTION_SPACER_MM = 3.6;
+  const ROW_MM = 16.4;                // 14.4mm card + 2.0mm gap
+
+  function esc(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatTemplate(tpl, vars) {
+    return String(tpl ?? "").replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ""));
+  }
+
+  function estimateBottomBlockHeight(cfg) {
+    let h = 0;
+    const fb = cfg.feedback;
+    const sn = cfg.syncNote;
+    if (fb && fb.enabled) {
+      const lineCount = Number(fb.lines) || 3;
+      h += 17 + lineCount * 7.8; // header + bottom bar + lines + padding
+    }
+    if (sn && sn.enabled) {
+      h += 7.5;
+    }
+    if (h > 0) {
+      h += 6.1; // top padding + gap
+    }
+    return h;
+  }
+
+  function applyUiText(cfg) {
+    const ui = cfg.ui || {};
+    document.title = cfg.pageTitle || cfg.title || "";
+    document.getElementById("uiToolbarTitle").textContent = ui.toolbarTitle || "";
+    document.getElementById("openEditorBtn").textContent = ui.editButton || "";
+    document.getElementById("reloadBtn").textContent = ui.reloadButton || "";
+    document.getElementById("uiPatternLines").textContent = ui.patternLines || "";
+    document.getElementById("uiPatternDots").textContent = ui.patternDots || "";
+    document.getElementById("uiPatternBlank").textContent = ui.patternBlank || "";
+    document.getElementById("uiAnswerKeyToggle").textContent = ui.answerKeyToggle || "";
+    document.getElementById("savePdfBtn").textContent = ui.savePdfButton || "";
+    document.getElementById("uiModalTitle").textContent = ui.modalTitle || "";
+    document.getElementById("uiModalTitleLabel").textContent = ui.modalTitleLabel || "";
+    document.getElementById("uiModalNoteLabel").textContent = ui.modalNoteLabel || "";
+    document.getElementById("uiModalInputLabel").textContent = ui.modalInputLabel || "";
+    document.getElementById("uiModalHelp").textContent = ui.modalHelp || "";
+    document.getElementById("copyBtn").textContent = ui.copyButton || "";
+    document.getElementById("cancelEditorBtn").textContent = ui.cancelButton || "";
+    document.getElementById("applyEditorBtn").textContent = ui.generateButton || "";
+  }
+
+  function setPattern(mode) {
+    const safeMode = ["lines", "dots", "blank"].includes(mode) ? mode : "lines";
+    document.body.setAttribute("data-pattern", safeMode);
+    document.querySelectorAll(".btn-group button[data-mode]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.mode === safeMode);
+    });
+  }
+
+  function getSectionMeta(cfg, type, partNo) {
+    const map = cfg.sectionTypes || {};
+    const info = map[type] || { tagPrefix: "Part", title: type, hint: "", showSlashes: false };
+    return {
+      tag: `${info.tagPrefix} ${partNo}`.trim(),
+      title: info.title || "",
+      hint: info.hint || "",
+      showSlashes: Boolean(info.showSlashes),
+    };
+  }
+
+  function buildTopHeader(cfg, totalCount) {
+    const lb = cfg.labels || {};
+    const note = cfg.introNote;
+    const noteHtml = (note && note.enabled && (note.text || note.label))
+      ? `
+        <div class="intro-note">
+          <div class="intro-note-left">
+            ${note.label ? `<span class="intro-note-label">${esc(note.label)}</span>` : ""}
+            <span class="intro-note-text">${esc(note.text)}</span>
+          </div>
+          ${note.badge ? `<span class="intro-note-badge">${esc(note.badge)}</span>` : ""}
+        </div>
+      `
+      : "";
+
+    return `
+      <header class="top-header">
+        <div class="top-title">${esc(cfg.title)}</div>
+        <div class="top-meta">
+          <span>${esc(lb.name)} <span class="meta-line" style="width:36mm;"></span></span>
+          <span>${esc(lb.date)} <span class="meta-line" style="width:20mm;"></span></span>
+          <span class="score-chip"><span class="meta-line" style="width:7mm;"></span> / ${totalCount}</span>
+        </div>
+      </header>
+      ${noteHtml}
+    `;
+  }
+
+  function buildRunningHeader(cfg, isAnswerKey) {
+    const lb = cfg.labels || {};
+    return `
+      <header class="running-header">
+        <div class="rh-left">
+          <span class="rh-badge ${isAnswerKey ? "ak" : ""}">${esc(isAnswerKey ? lb.answerKeyBadge : lb.runningBadge)}</span>
+          <span>${esc(cfg.title)}</span>
+        </div>
+        <div class="rh-right">
+          ${isAnswerKey
+            ? `<span style="color:#b45309; font-weight:700;">${esc(lb.answerKeyHeaderNote)}</span>`
+            : `${esc(lb.name)} <span class="rh-line"></span>`}
+        </div>
+      </header>
+    `;
+  }
+
+  function buildSectionBar(cfg, sec, continued) {
+    const lb = cfg.labels || {};
+    const meta = getSectionMeta(cfg, sec.type, sec.partNo);
+    const cont = continued ? ` <span class="sec-cont">${esc(lb.continuedTag)}</span>` : "";
+    return `
+      <div class="section-bar type-${esc(sec.type)}">
+        <div class="sec-left">
+          <span class="sec-tag">${esc(meta.tag)}</span>
+          <span>${esc(meta.title)}${cont}</span>
+        </div>
+        <span class="sec-hint">${esc(meta.hint)}</span>
+      </div>
+    `;
+  }
+
+  function buildItem(cfg, item, type) {
+    const meta = getSectionMeta(cfg, type, 1);
+    const writeInner = meta.showSlashes
+      ? `<span class="slash">/</span><div class="write-line"></div><span class="slash">/</span>`
+      : `<div class="write-line"></div>`;
+    return `
+      <div class="q-item type-${esc(type)}">
+        <div class="q-num">${item.num}</div>
+        <div class="q-prompt">${esc(item.prompt)}</div>
+        <div class="q-write-wrap">${writeInner}</div>
+      </div>
+    `;
+  }
+
+  function buildBottomSection(cfg, totalCount) {
+    const fb = cfg.feedback;
+    const sn = cfg.syncNote;
+    let html = "";
+
+    if (fb && fb.enabled) {
+      const statuses = Array.isArray(fb.statuses) ? fb.statuses : [];
+      const statusHtml = statuses
+        .map((st) => `<span class="check-item"><span class="checkbox"></span> ${esc(st)}</span>`)
+        .join("");
+      const lineCount = Number(fb.lines) || 3;
+      const linesHtml = Array.from({ length: lineCount }, () => `<div class="f-line"></div>`).join("");
+
+      html += `
+        <section class="feedback-card">
+          <div class="feedback-header">
+            <div class="feedback-title">${esc(fb.title)}</div>
+            <div class="status-checks">${statusHtml}</div>
+          </div>
+          <div class="feedback-body">
+            ${linesHtml}
+            <div class="feedback-bottom">
+              <div class="fb-meta">${esc(fb.totalScoreLabel)} <span class="fb-underline" style="width:12mm;"></span> / <strong>${totalCount}</strong></div>
+              <div class="fb-meta">${esc(fb.dateCheckedLabel)} <span class="fb-underline" style="width:26mm;"></span></div>
+              <div class="fb-meta">${esc(fb.teacherLabel)} <span class="fb-underline" style="width:32mm;"></span></div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    if (sn && sn.enabled) {
+      const checks = Array.isArray(sn.checks) ? sn.checks : [];
+      const checksHtml = checks
+        .map((c) => `<span class="check-item"><span class="mini-box"></span> ${esc(c)}</span>`)
+        .join("");
+
+      html += `
+        <div class="sync-strip">
+          <span><strong>${esc(sn.lead)}</strong> ${esc(sn.text)}</span>
+          <div class="mini-checks">${checksHtml}</div>
+        </div>
+      `;
+    }
+
+    return html ? `<div class="bottom-section">${html}</div>` : "";
+  }
+
+  function render(cfg, sections) {
+    const lb = cfg.labels || {};
+    const ui = cfg.ui || {};
+
+    let qNum = 1;
+    const normalized = (sections || []).map((sec, idx) => {
+      const qs = (Array.isArray(sec.questions) ? sec.questions : []).map((q) => ({
+        num: qNum++,
+        prompt: q.prompt ?? "",
+        answer: q.answer ?? "",
+        type: sec.type,
+      }));
+      return { type: sec.type, partNo: idx + 1, questions: qs };
+    });
+
+    const totalCount = qNum - 1;
+    const bottomHeightMm = estimateBottomBlockHeight(cfg);
+    const hasIntroNote = Boolean(cfg.introNote && cfg.introNote.enabled && (cfg.introNote.text || cfg.introNote.label));
+    const page1Capacity = PAGE1_BASE_CAPACITY_MM - (hasIntroNote ? INTRO_NOTE_EST_MM : 0);
+
+    // Paginate cleanly in 2-column rows
+    const pages = [];
+    let current = { isFirst: true, chunks: [], usedMm: 0, capacity: page1Capacity };
+
+    const flushPage = () => {
+      pages.push(current);
+      current = { isFirst: false, chunks: [], usedMm: 0, capacity: NEXT_PAGE_CAPACITY_MM };
+    };
+
+    for (const sec of normalized) {
+      if (sec.questions.length === 0) continue;
+      let cursor = 0;
+      let continued = false;
+
+      while (cursor < sec.questions.length) {
+        const spacerMm = current.chunks.length > 0 ? SECTION_SPACER_MM : 0;
+        const minNeeded = spacerMm + SECTION_BAR_MM + ROW_MM;
+        if (current.chunks.length > 0 && current.usedMm + minNeeded > current.capacity) {
+          flushPage();
+        }
+
+        const actualSpacer = current.chunks.length > 0 ? SECTION_SPACER_MM : 0;
+        const availMm = current.capacity - current.usedMm - actualSpacer - SECTION_BAR_MM;
+        const rowsFit = Math.max(1, Math.floor(availMm / ROW_MM));
+        const slice = sec.questions.slice(cursor, cursor + rowsFit * 2);
+        const rowsUsed = Math.ceil(slice.length / 2);
+
+        current.chunks.push({ spacer: actualSpacer > 0, sec, continued, items: slice });
+        current.usedMm += actualSpacer + SECTION_BAR_MM + rowsUsed * ROW_MM;
+        cursor += slice.length;
+        continued = true;
+      }
+    }
+
+    // Place Feedback + Sync Note on the last page if it fits, else on a clean final page
+    if (bottomHeightMm > 0 && current.usedMm + bottomHeightMm > current.capacity) {
+      flushPage();
+    }
+    current.hasBottom = bottomHeightMm > 0;
+    pages.push(current);
+
+    // Optional Answer Key pages
+    const akPages = [];
+    if (cfg.showAnswerKey && totalCount > 0) {
+      const allItems = normalized.flatMap((s) => s.questions);
+      const perPage = 44;
+      for (let i = 0; i < allItems.length; i += perPage) {
+        akPages.push(allItems.slice(i, i + perPage));
+      }
+    }
+
+    const totalPages = pages.length + akPages.length;
+    let html = "";
+
+    pages.forEach((p, idx) => {
+      let body = "";
+      for (const c of p.chunks) {
+        if (c.spacer) body += `<div class="section-spacer"></div>`;
+        body += buildSectionBar(cfg, c.sec, c.continued);
+        body += `<div class="q-grid">${c.items.map((it) => buildItem(cfg, it, c.sec.type)).join("")}</div>`;
+      }
+      if (p.hasBottom) {
+        body += buildBottomSection(cfg, totalCount);
+      }
+
+      const pageCounter = formatTemplate(lb.pageCounter, { page: idx + 1, total: totalPages });
+      html += `
+        <section class="page">
+          ${p.isFirst ? buildTopHeader(cfg, totalCount) : buildRunningHeader(cfg, false)}
+          <div class="page-body">${body}</div>
+          <footer class="page-footer">
+            <span>${esc(lb.footerStudent)}</span>
+            <span class="page-num">${esc(pageCounter)}</span>
+          </footer>
+        </section>
+      `;
+    });
+
+    akPages.forEach((chunk, idx) => {
+      const pageNo = pages.length + idx + 1;
+      let akBody = idx === 0
+        ? `<div class="ak-note">${esc(lb.answerKeyBanner)}</div>`
+        : "";
+      const rows = chunk.map((it) => {
+        const isToWord = it.type === "to_word";
+        const pCls = isToWord ? "ak-prompt ak-ipa" : "ak-prompt";
+        const aCls = it.type === "to_ipa" ? "ak-ans ak-ipa" : "ak-ans";
+        return `
+          <div class="ak-row">
+            <span class="ak-num">${it.num}</span>
+            <span class="${pCls}">${esc(it.prompt)}</span>
+            <span class="ak-arrow">→</span>
+            <span class="${aCls}">${it.answer ? esc(it.answer) : "—"}</span>
+          </div>
+        `;
+      }).join("");
+      akBody += `<div class="ak-grid">${rows}</div>`;
+
+      const pageCounter = formatTemplate(lb.pageCounter, { page: pageNo, total: totalPages });
+      html += `
+        <section class="page">
+          ${buildRunningHeader(cfg, true)}
+          <div class="page-body">${akBody}</div>
+          <footer class="page-footer">
+            <span>${esc(lb.footerAnswerKeyPrefix)} · ${esc(cfg.title)}</span>
+            <span class="page-num">${esc(pageCounter)}</span>
+          </footer>
+        </section>
+      `;
+    });
+
+    document.getElementById("sheets").innerHTML = html;
+    document.getElementById("countBadge").textContent = formatTemplate(ui.countSummary || "{questions} · {pages}", {
+      questions: totalCount,
+      s: totalCount === 1 ? "" : "s",
+      pages: pages.length,
+      ps: pages.length === 1 ? "" : "s",
+    });
+    document.getElementById("toggleAnswerKey").checked = Boolean(cfg.showAnswerKey);
+  }
+
+  // ---- Wire Controls ----
+  applyUiText(cfgState);
+  setPattern(cfgState.defaultPattern || "lines");
+  render(cfgState, sectionsState);
+
+  document.querySelectorAll(".btn-group button[data-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => setPattern(btn.dataset.mode));
+  });
+
+  document.getElementById("toggleAnswerKey").addEventListener("change", (e) => {
+    cfgState.showAnswerKey = e.target.checked;
+    render(cfgState, sectionsState);
+  });
+
+  document.getElementById("reloadBtn").addEventListener("click", () => {
+    window.location.reload();
+  });
+
+  const modal = document.getElementById("editorModal");
+  const errBox = document.getElementById("editorError");
+
+  function openModal() {
+    document.getElementById("cfgTitle").value = cfgState.title || "";
+    document.getElementById("cfgNote").value = cfgState.introNote?.text || "";
+    document.getElementById("cfgInput").value = JSON.stringify(sectionsState, null, 2);
+    errBox.style.display = "none";
+    modal.classList.add("open");
+  }
+
+  function closeModal() { modal.classList.remove("open"); }
+
+  document.getElementById("openEditorBtn").addEventListener("click", openModal);
+  document.getElementById("closeEditorBtn").addEventListener("click", closeModal);
+  document.getElementById("cancelEditorBtn").addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+  document.getElementById("applyEditorBtn").addEventListener("click", () => {
+    try {
+      const parsed = JSON.parse(document.getElementById("cfgInput").value);
+      if (!Array.isArray(parsed)) {
+        throw new Error("Input must be a JSON array of sections.");
+      }
+      const validTypes = Object.keys(cfgState.sectionTypes || {});
+      parsed.forEach((sec, si) => {
+        if (!sec || !validTypes.includes(sec.type)) {
+          throw new Error(`Section ${si + 1}: "type" must be one of ${validTypes.join(", ")}.`);
+        }
+        if (!Array.isArray(sec.questions)) {
+          throw new Error(`Section ${si + 1}: "questions" must be an array.`);
+        }
+        sec.questions.forEach((q, qi) => {
+          if (!q || typeof q.prompt !== "string") {
+            throw new Error(`Section ${si + 1}, question ${qi + 1}: "prompt" must be a string.`);
+          }
+        });
+      });
+      cfgState.title = document.getElementById("cfgTitle").value.trim() || cfgState.title;
+      if (cfgState.introNote) {
+        cfgState.introNote.text = document.getElementById("cfgNote").value.trim();
+        cfgState.introNote.enabled = Boolean(cfgState.introNote.text);
+      }
+      sectionsState = parsed;
+      errBox.style.display = "none";
+      render(cfgState, sectionsState);
+      closeModal();
+    } catch (err) {
+      errBox.textContent = err.message;
+      errBox.style.display = "block";
+    }
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    const ui = cfgState.ui || {};
+    try {
+      await navigator.clipboard.writeText(document.getElementById("cfgInput").value);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = ui.copiedButton || "Copied!";
+      setTimeout(() => { btn.textContent = ui.copyButton || "Copy JSON"; }, 1200);
+    } catch {
+      alert("Select the JSON text and press Ctrl+C to copy.");
+    }
+  });
+})();
+</script>
+</body>
+</html>
