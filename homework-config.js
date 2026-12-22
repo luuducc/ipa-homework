@@ -20,8 +20,8 @@ window.HOMEWORK_CONFIG = {
   // Upper note / intention box (shown at the top of Page 1 below the header)
   introNote: {
     enabled: true,
-    label: "Goal / Note",
-    text: "Practice reading and writing English sounds using IPA. Transcribe each word into /IPA/ in Part 1, and decode each /IPA/ transcription back into its English spelling in Part 2.",
+    label: "Important Notes",
+    text: "1. Write exact symbol of IPA sound.\n 2. For IPA transcription exercises, you must also mark the word stress.",
     badge: "British (RP)", // optional short pill on the right (set "" to hide)
   },
 
