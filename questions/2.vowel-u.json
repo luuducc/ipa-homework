@@ -1,0 +1,44 @@
+[
+  {
+    "type": "to_ipa",
+    "questions": [
+      { "prompt": "foot", "answer": "/fʊt/" },
+      { "prompt": "blue", "answer": "/bluː/" },
+      { "prompt": "cook", "answer": "/kʊk/" },
+      { "prompt": "moon", "answer": "/muːn/" },
+      { "prompt": "push", "answer": "/pʊʃ/" },
+      { "prompt": "fruit", "answer": "/fruːt/" },
+      { "prompt": "good", "answer": "/ɡʊd/" },
+      { "prompt": "school", "answer": "/skuːl/" },
+      { "prompt": "wood", "answer": "/wʊd/" },
+      { "prompt": "juice", "answer": "/dʒuːs/" },
+      { "prompt": "full", "answer": "/fʊl/" },
+      { "prompt": "group", "answer": "/ɡruːp/" },
+      { "prompt": "look", "answer": "/lʊk/" },
+      { "prompt": "tooth", "answer": "/tuːθ/" },
+      { "prompt": "sugar", "answer": "/ˈʃʊɡə(r)/" },
+      { "prompt": "student", "answer": "/ˈstjuːdənt/" }
+    ]
+  },
+  {
+    "type": "to_word",
+    "questions": [
+      { "prompt": "/kʊd/", "answer": "could" },
+      { "prompt": "/bruːm/", "answer": "broom" },
+      { "prompt": "/pʊl/", "answer": "pull" },
+      { "prompt": "/ˈmuːvi/", "answer": "movie" },
+      { "prompt": "/wʊlf/", "answer": "wolf" },
+      { "prompt": "/ruːt/", "answer": "root" },
+      { "prompt": "/ˈʊɡli/", "answer": "ugly" },
+      { "prompt": "/ˈnuːdəlz/", "answer": "noodles" },
+      { "prompt": "/ˈkʊki/", "answer": "cookie" },
+      { "prompt": "/suːt/", "answer": "suit" },
+      { "prompt": "/tʊk/", "answer": "took" },
+      { "prompt": "/ˈjuːnɪt/", "answer": "unit" },
+      { "prompt": "/ˈpʊʃɪŋ/", "answer": "pushing" },
+      { "prompt": "/ˈkjuːt/", "answer": "cute" },
+      { "prompt": "/ˈbʊʃɪz/", "answer": "bushes" },
+      { "prompt": "/ˈjuːʒuəli/", "answer": "usually" }
+    ]
+  }
+]

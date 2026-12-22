@@ -1,0 +1,44 @@
+[
+  {
+    "type": "to_ipa",
+    "questions": [
+      { "prompt": "cup", "answer": "/kʌp/" },
+      { "prompt": "black", "answer": "/blæk/" },
+      { "prompt": "luck", "answer": "/lʌk/" },
+      { "prompt": "stamp", "answer": "/stæmp/" },
+      { "prompt": "funny", "answer": "/ˈfʌni/" },
+      { "prompt": "candle", "answer": "/ˈkændəl/" },
+      { "prompt": "young", "answer": "/jʌŋ/" },
+      { "prompt": "rabbit", "answer": "/ˈræbɪt/" },
+      { "prompt": "jump", "answer": "/dʒʌmp/" },
+      { "prompt": "planet", "answer": "/ˈplænɪt/" },
+      { "prompt": "mud", "answer": "/mʌd/" },
+      { "prompt": "ankle", "answer": "/ˈæŋkəl/" },
+      { "prompt": "thunder", "answer": "/ˈθʌndə(r)/" },
+      { "prompt": "flag", "answer": "/flæɡ/" },
+      { "prompt": "monkey", "answer": "/ˈmʌŋki/" },
+      { "prompt": "traffic", "answer": "/ˈtræfɪk/" }
+    ]
+  },
+  {
+    "type": "to_word",
+    "questions": [
+      { "prompt": "/ˈæktɪv/", "answer": "active" },
+      { "prompt": "/bʌt/", "answer": "but" },
+      { "prompt": "/ˈsæləri/", "answer": "salary" },
+      { "prompt": "/ˈkʌlə(r)/", "answer": "colour" },
+      { "prompt": "/mæθ/", "answer": "math" },
+      { "prompt": "/ˈsʌmə(r)/", "answer": "summer" },
+      { "prompt": "/ˈpækɪdʒ/", "answer": "package" },
+      { "prompt": "/ˈʌŋkəl/", "answer": "uncle" },
+      { "prompt": "/ˈkæmpəs/", "answer": "campus" },
+      { "prompt": "/ˈbʌtər/", "answer": "butter" },
+      { "prompt": "/ˈmænɪdʒ/", "answer": "manage" },
+      { "prompt": "/ˈsʌdən/", "answer": "sudden" },
+      { "prompt": "/ˈhændl/", "answer": "handle" },
+      { "prompt": "/ˈkʌvər/", "answer": "cover" },
+      { "prompt": "/ˈfæməli/", "answer": "family" },
+      { "prompt": "/ˈrʌbɪʃ/", "answer": "rubbish" }
+    ]
+  }
+]

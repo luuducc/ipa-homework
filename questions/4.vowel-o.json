@@ -1,0 +1,44 @@
+[
+  {
+    "type": "to_ipa",
+    "questions": [
+      { "prompt": "thought", "answer": "/θɔːt/" },
+      { "prompt": "clock", "answer": "/klɒk/" },
+      { "prompt": "borrow", "answer": "/ˈbɒrəʊ/" },
+      { "prompt": "daughter", "answer": "/ˈdɔːtə(r)/" },
+      { "prompt": "shop", "answer": "/ʃɒp/" },
+      { "prompt": "morning", "answer": "/ˈmɔːnɪŋ/" },
+      { "prompt": "bottle", "answer": "/ˈbɒtəl/" },
+      { "prompt": "August", "answer": "/ˈɔːɡəst/" },
+      { "prompt": "watch", "answer": "/wɒtʃ/" },
+      { "prompt": "floor", "answer": "/flɔː(r)/" },
+      { "prompt": "honest", "answer": "/ˈɒnɪst/" },
+      { "prompt": "audience", "answer": "/ˈɔːdiəns/" },
+      { "prompt": "coffee", "answer": "/ˈkɒfi/" },
+      { "prompt": "sport", "answer": "/spɔːt/" },
+      { "prompt": "knowledge", "answer": "/ˈnɒlɪdʒ/" },
+      { "prompt": "order", "answer": "/ˈɔːdə(r)/" }
+    ]
+  },
+  {
+    "type": "to_word",
+    "questions": [
+      { "prompt": "/ˈpɒlɪʃ/", "answer": "polish" },
+      { "prompt": "/tɔːk/", "answer": "talk" },
+      { "prompt": "/ˈɒfɪs/", "answer": "office" },
+      { "prompt": "/ˈɔːfəl/", "answer": "awful" },
+      { "prompt": "/ˈkɒnʃəs/", "answer": "conscious" },
+      { "prompt": "/ˈɔːlweɪz/", "answer": "always" },
+      { "prompt": "/ˈɒrɪdʒɪn/", "answer": "origin" },
+      { "prompt": "/ˈwɔːtə(r)/", "answer": "water" },
+      { "prompt": "/ˈhɒlədeɪ/", "answer": "holiday" },
+      { "prompt": "/ˈɔːdɪt/", "answer": "audit" },
+      { "prompt": "/ˈɡɒsɪp/", "answer": "gossip" },
+      { "prompt": "/kɔːz/", "answer": "cause" },
+      { "prompt": "/ˈɒrɪndʒ/", "answer": "orange" },
+      { "prompt": "/ˈmɔːnɪŋ/", "answer": "mourning" },
+      { "prompt": "/ˈkɒlɪdʒ/", "answer": "college" },
+      { "prompt": "/ˈɔːɡən/", "answer": "organ" }
+    ]
+  }
+]

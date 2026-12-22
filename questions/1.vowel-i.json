@@ -1,0 +1,44 @@
+[
+  {
+    "type": "to_ipa",
+    "questions": [
+      { "prompt": "ship", "answer": "/ʃɪp/" },
+      { "prompt": "sit", "answer": "/sɪt/" },
+      { "prompt": "live", "answer": "/lɪv/" },
+      { "prompt": "sheep", "answer": "/ʃiːp/" },
+      { "prompt": "feel", "answer": "/fiːl/" },
+      { "prompt": "seat", "answer": "/siːt/" },
+      { "prompt": "bit", "answer": "/bɪt/" },
+      { "prompt": "leave", "answer": "/liːv/" },
+      { "prompt": "lick", "answer": "/lɪk/" },
+      { "prompt": "chip", "answer": "/tʃɪp/" },
+      { "prompt": "bean", "answer": "/biːn/" },
+      { "prompt": "fill", "answer": "/fɪl/" },
+      { "prompt": "leak", "answer": "/liːk/" },
+      { "prompt": "bin", "answer": "/bɪn/" },
+      { "prompt": "beat", "answer": "/biːt/" },
+      { "prompt": "cheap", "answer": "/tʃiːp/" }
+    ]
+  },
+  {
+    "type": "to_word",
+    "questions": [
+      { "prompt": "/ʃiːp/", "answer": "sheep" },
+      { "prompt": "/sɪt/", "answer": "sit" },
+      { "prompt": "/lɪv/", "answer": "live" },
+      { "prompt": "/ʃɪp/", "answer": "ship" },
+      { "prompt": "/liːv/", "answer": "leave" },
+      { "prompt": "/fɪl/", "answer": "fill" },
+      { "prompt": "/siːt/", "answer": "seat" },
+      { "prompt": "/lɪk/", "answer": "lick" },
+      { "prompt": "/bɪt/", "answer": "bit" },
+      { "prompt": "/tʃɪp/", "answer": "chip" },
+      { "prompt": "/bɪn/", "answer": "bin" },
+      { "prompt": "/biːt/", "answer": "beat" },
+      { "prompt": "/fiːl/", "answer": "feel" },
+      { "prompt": "/biːn/", "answer": "bean" },
+      { "prompt": "/liːk/", "answer": "leak" },
+      { "prompt": "/tʃiːp/", "answer": "cheap" }
+    ]
+  }
+]

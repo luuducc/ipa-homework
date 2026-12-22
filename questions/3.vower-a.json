@@ -1,0 +1,44 @@
+[
+  {
+    "type": "to_ipa",
+    "questions": [
+      { "prompt": "luck", "answer": "/lʌk/" },
+      { "prompt": "father", "answer": "/ˈfɑːðə(r)/" },
+      { "prompt": "country", "answer": "/ˈkʌntri/" },
+      { "prompt": "calm", "answer": "/kɑːm/" },
+      { "prompt": "blood", "answer": "/blʌd/" },
+      { "prompt": "garden", "answer": "/ˈɡɑːdən/" },
+      { "prompt": "Monday", "answer": "/ˈmʌndeɪ/" },
+      { "prompt": "shark", "answer": "/ʃɑːk/" },
+      { "prompt": "button", "answer": "/ˈbʌtən/" },
+      { "prompt": "market", "answer": "/ˈmɑːkɪt/" },
+      { "prompt": "thumb", "answer": "/θʌm/" },
+      { "prompt": "drama", "answer": "/ˈdrɑːmə/" },
+      { "prompt": "wonder", "answer": "/ˈwʌndə(r)/" },
+      { "prompt": "target", "answer": "/ˈtɑːɡɪt/" },
+      { "prompt": "cousin", "answer": "/ˈkʌzən/" },
+      { "prompt": "palm", "answer": "/pɑːm/" }
+    ]
+  },
+  {
+    "type": "to_word",
+    "questions": [
+      { "prompt": "/ˈʌmbrelə/", "answer": "umbrella" },
+      { "prompt": "/stɑːt/", "answer": "start" },
+      { "prompt": "/ˈsʌfər/", "answer": "suffer" },
+      { "prompt": "/ˈɑːftə(r)/", "answer": "after" },
+      { "prompt": "/ˈʌðə(r)/", "answer": "other" },
+      { "prompt": "/bɑːθ/", "answer": "bath" },
+      { "prompt": "/ˈmʌsl/", "answer": "muscle" },
+      { "prompt": "/ˈɑːɡjuː/", "answer": "argue" },
+      { "prompt": "/ˈkʌlə(r)/", "answer": "colour" },
+      { "prompt": "/pɑːθ/", "answer": "path" },
+      { "prompt": "/ˈʌpə(r)/", "answer": "upper" },
+      { "prompt": "/ˈɑːmi/", "answer": "army" },
+      { "prompt": "/ˈbʌtə(r)/", "answer": "butter" },
+      { "prompt": "/ˈpɑːti/", "answer": "party" },
+      { "prompt": "/ˈʌŋkl/", "answer": "uncle" },
+      { "prompt": "/kɑːst/", "answer": "cast" }
+    ]
+  }
+]
