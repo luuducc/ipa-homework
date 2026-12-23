@@ -790,6 +790,13 @@
     resize: vertical;
   }
 
+  .field-group textarea.note-textarea {
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+    min-height: 68px;
+  }
+
   .field-group input:focus,
   .field-group textarea:focus {
     border-color: #0284c7;
@@ -896,7 +903,7 @@
         </div>
         <div class="field-group">
           <label for="cfgNote" id="uiModalNoteLabel"></label>
-          <input type="text" id="cfgNote" />
+          <textarea id="cfgNote" class="note-textarea" rows="3"></textarea>
         </div>
         <div class="field-group">
           <label for="cfgInput" id="uiModalInputLabel"></label>
